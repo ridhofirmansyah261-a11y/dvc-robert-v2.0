@@ -1,0 +1,35 @@
+
+name: DVC Robert V2.0 - Project Check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "*.zip"
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect project ZIP
+        run: |
+          set -e
+          ZIP_FILE="DVC-Robert-V2.0.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ZIP tidak ditemukan!"
+            ls -la
+            exit 1
+          fi
+
+          unzip -t "$ZIP_FILE"
+          mkdir extracted
+          unzip -q "$ZIP_FILE" -d extracted
+
+          echo "Isi ZIP:"
+          find extracted -maxdepth 4 -type f | head -100
+
+          echo "Pemeriksaan selesai."

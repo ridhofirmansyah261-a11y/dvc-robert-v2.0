@@ -33,3 +33,15 @@ jobs:
           find extracted -maxdepth 4 -type f | head -100
 
           echo "Pemeriksaan selesai."
+
+      - name: Read installation guide
+        shell: bash
+        run: |
+          GUIDE=$(find extracted -name "README-INSTALL.md" -print -quit)
+          if [ -z "$GUIDE" ]; then
+            echo "README-INSTALL.md tidak ditemukan"
+            exit 1
+          fi
+          echo "=== PETUNJUK INSTALASI DVC ==="
+          cat "$GUIDE"
+          

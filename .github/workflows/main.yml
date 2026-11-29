@@ -44,7 +44,7 @@ jobs:
           fi
           echo "=== PETUNJUK INSTALASI DVC ==="
           cat "$GUIDE"
-                - name: Inspect Render Engine
+      - name: Inspect Render Engine
         run: |
           ROOT="extracted/DVC-Robert-V2.0"
 

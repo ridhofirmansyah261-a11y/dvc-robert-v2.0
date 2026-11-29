@@ -44,4 +44,15 @@ jobs:
           fi
           echo "=== PETUNJUK INSTALASI DVC ==="
           cat "$GUIDE"
-          
+                - name: Inspect Render Engine
+        run: |
+          ROOT="extracted/DVC-Robert-V2.0"
+
+          echo "=== START HERE ==="
+          find "$ROOT" -name "START-HERE.md" -exec cat {} \;
+
+          echo "=== SETUP SCRIPT ==="
+          find "$ROOT" -path "*/00-setup/setup.sh" -exec sed -n '1,240p' {} \;
+
+          echo "=== PACKAGE FILES ==="
+          find "$ROOT" -name "package.json" -print
